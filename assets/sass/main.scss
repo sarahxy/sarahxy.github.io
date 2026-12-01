@@ -1,4 +1,3 @@
-@import "utils/variables";
-@import "utils/mixins";
-
-@import "style";
+@use "utils/variables" as *;
+@use "utils/mixins" as *;
+@use "style";

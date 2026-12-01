@@ -1,7 +1,7 @@
+@use "utils/variables" as *;
+@use "utils/mixins" as *;
 @import url('https://fonts.googleapis.com/css?family=Mada:200,300,400,500,600,700,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
-@import "utils/variables";
-@import "utils/mixins";
 
 // Run the following command on Terminal from the "assets" folder to compile Sass:
 // sass --watch sass:css
@@ -154,6 +154,7 @@ embed {
 
 	// used for header description
 	.subheading {
+		font-family: $font-serif;
 		font-size: 20px;
 
 		&--top {
@@ -180,10 +181,12 @@ embed {
 
 	// used for subsections in project
 	.title {
+		font-family: $font-serif;
 		font-size: 30px;
 		font-weight: 600;
 		padding-bottom: $spacing--medium;
 		padding-top: $spacing--large;
+		color: $jade;
 	}
 
 	// "mini" used for additional details
@@ -241,7 +244,7 @@ embed {
 	text-align: center;
 
 	img {
-		width: 60%;
+		width: 100%;
 		box-shadow: 3px 3px 20px $gray;
 
 		@media screen and (orientation:portrait) {

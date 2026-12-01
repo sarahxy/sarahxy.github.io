@@ -126,6 +126,7 @@ embed {
   font-weight: 600;
 }
 .text-container .subheading {
+  font-family: "Lora", serif;
   font-size: 20px;
 }
 .text-container .subheading--top {
@@ -146,10 +147,12 @@ embed {
   margin-top: 150px;
 }
 .text-container .title {
+  font-family: "Lora", serif;
   font-size: 30px;
   font-weight: 600;
   padding-bottom: 30px;
   padding-top: 50px;
+  color: #6da67a;
 }
 .text-container .minititle {
   font-size: 13px;
@@ -206,7 +209,7 @@ embed {
   text-align: center;
 }
 .img-container img {
-  width: 60%;
+  width: 100%;
   box-shadow: 3px 3px 20px #D8D8D8;
 }
 @media screen and (orientation: portrait) {
