@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css?family=Mada:200,300,400,500,600,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 @import "utils/variables";
 @import "utils/mixins";
-@import url('https://fonts.googleapis.com/css?family=Mada:200,300,400,500,600,700,900&display=swap');
 
 // Run the following command on Terminal from the "assets" folder to compile Sass:
 // sass --watch sass:css
@@ -8,9 +9,9 @@
 html, body {
 	margin: 0 auto;
 	max-width: $s__max-width;
-	font-family: 'Mada', sans-serif;
-	color: $black;
+	font-family: $font-sans;
 	font-weight: 300;
+	color: $black;
 }
 
 a {
