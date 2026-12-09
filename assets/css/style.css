@@ -74,6 +74,12 @@ embed {
     font-size: 16px;
   }
 }
+.page .page__header--container .page__header--imga {
+  width: 90%;
+}
+.page .page__header--container .page__header--imga img {
+  width: 100%;
+}
 .page .page__header--container .page__header--img {
   height: 160px;
 }
@@ -131,7 +137,7 @@ embed {
   margin: 0 auto;
 }
 .text-container .heading {
-  font-size: 60px;
+  font-size: 50px;
   font-weight: 600;
 }
 .text-container .subheading {
@@ -312,6 +318,7 @@ embed {
   width: 75%;
   margin-left: auto;
   margin-right: auto;
+  margin-bottom: 50px;
   color: white;
   display: flex;
   justify-content: center;
@@ -362,6 +369,76 @@ embed {
 }
 .card-container .card__text--desc {
   font-weight: 100;
+}
+
+.casestudy-list {
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (max-width: 865px) {
+  .casestudy-list {
+    width: 85%;
+  }
+}
+
+.casestudy {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+}
+.casestudy:hover {
+  box-shadow: 3px 3px 20px #aaaaaa;
+}
+.casestudy--reverse {
+  flex-direction: row-reverse;
+}
+.casestudy__img {
+  flex: 0 0 320px;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.casestudy__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.casestudy__text {
+  flex: 1;
+  min-width: 0;
+}
+.casestudy__title {
+  font-weight: 400;
+  font-size: 30px;
+  margin: 0 0 10px 0;
+}
+.casestudy__desc {
+  margin: 0;
+  line-height: 1.5;
+}
+@media (max-width: 865px) {
+  .casestudy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .casestudy__img {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+  .casestudy__text {
+    width: 100%;
+  }
 }
 
 .company {
@@ -449,10 +526,9 @@ embed {
 
 .pastimes-card {
   width: 70%;
-  height: 150px;
   margin: 0 auto;
   margin-bottom: 30px;
-  padding-bottom: 30px;
+  padding-bottom: 10px;
   transition: 0.4s;
 }
 .pastimes-card:hover {

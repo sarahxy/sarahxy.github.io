@@ -96,6 +96,13 @@ embed {
 				}
 			}
 
+			.page__header--imga {
+				width: 90%;
+				img {
+					width: 100%;
+				}
+			}
+
 			.page__header--img {
 				height: 160px;
 
@@ -158,7 +165,7 @@ embed {
 
 	// used for main page title
 	.heading {
-		font-size: 60px;
+		font-size: 50px;
 		font-weight: 600;
 	}
 
@@ -349,6 +356,7 @@ embed {
 	width: 75%;
 	margin-left: auto;
 	margin-right: auto;
+	margin-bottom: $spacing--large;
 	color: white;
 	display: flex;
 	justify-content: center;
@@ -407,6 +415,87 @@ embed {
 			}
 		}
 	}
+}
+
+// Case Studies Section
+// Parent stack container
+.casestudy-list {
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing--small; // Clean, even spacing between cards
+
+  @media (max-width: $s__breakpoint--tablet--portrait) {
+    width: 85%;
+  }
+}
+
+.casestudy {
+  display: flex;
+  align-items: center; // Vertically centers text block with the image
+  gap: $spacing--large; // Consistent space between image and text
+  padding: $spacing--medium;
+  box-sizing: border-box;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 3px 3px 20px $gray--light;
+  }
+
+  // Optional modifier to put Image on Right & Text on Left
+  &--reverse {
+    flex-direction: row-reverse;
+  }
+
+  &__img {
+	flex: 0 0 320px;
+	height: 210px;
+	overflow: hidden;
+	border-radius: 6px;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center top; // Anchors the top edge of your UI mockup; crops only from the bottom
+		}
+	}
+
+  &__text {
+    flex: 1;       // Fills the remaining width evenly
+    min-width: 0;  // Prevents long text from breaking flex layout
+  }
+
+  &__title {
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0 0 $spacing--small 0;
+  }
+
+  &__desc {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  // Tablet Portrait & Mobile: Stack vertically (Image always on top)
+  @media (max-width: $s__breakpoint--tablet--portrait) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing--medium;
+
+    &__img {
+      flex: none;
+      width: 100%;
+      height: 200px;
+    }
+
+    &__text {
+      width: 100%;
+    }
+  }
 }
 
 // HOME page
@@ -505,11 +594,11 @@ embed {
 // PASTIMES page
 .pastimes-card {
 	width: 70%;
-	height: 150px;
+	//height: 175px;
 	margin: 0 auto;
 	//border: 1px solid $gray--light;
 	margin-bottom: $spacing--medium;
-	padding-bottom: $spacing--medium;
+	padding-bottom: $spacing--small;
 	transition: 0.4s;
 
 	&:hover {

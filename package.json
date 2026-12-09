@@ -20,6 +20,7 @@
     "staticrypt": "^3.5.4"
   },
   "dependencies": {
+    "animate.css": "^4.1.1",
     "jquery": "^3.7.1"
   },
   "allowScripts": {
