@@ -10,7 +10,8 @@ html, body {
 	margin: 0 auto;
 	max-width: $s__max-width;
 	font-family: $font-sans;
-	font-weight: 300;
+	font-size: 18px;
+	font-weight: 400;
 	color: $black;
 }
 
@@ -54,6 +55,15 @@ embed {
 
 	.page__header {
 		width: 100%;
+
+		.company__header {
+			margin-top: $spacing--medium;
+			margin-bottom: $spacing--small;
+			font-size: 20px;
+			font-weight: 800;
+			text-align: center;
+			color: $jade;
+		}
 
 		.pastimes__header {
 			padding: $spacing--large 0px;
@@ -143,7 +153,7 @@ embed {
 }
 
 .text-container {
-	width: 60%;
+	width: 70%;
 	margin: 0 auto;
 
 	// used for main page title
@@ -205,10 +215,8 @@ embed {
 	}
 
 	.text {
-		font-size: 18px;
 		line-height: 1.8em;
 		margin-bottom: $spacing--medium;
-		font-weight: 400;
 
 		a {
 			color: $jade;
@@ -345,6 +353,7 @@ embed {
 	display: flex;
 	justify-content: center;
 	flex-wrap: wrap;
+	gap: 24px;
 	// border: 1px solid red;
 	
 
@@ -353,35 +362,40 @@ embed {
 	}
 
 	.card {
-		height: 375px;
+		box-sizing: border-box; // Prevents padding/borders from adding to width/height
+		height: 275px;
+		min-height: 275px;
+		max-height: 275px;
 		width: 275px;
-		padding: 20px;
-		margin: 0 auto;
+		flex: 0 0 275px;
 		position: relative;
-		display: inline-block;
 		overflow: hidden;
-		flex: 1 1 auto;
+		transform: none !important; // Blocks any global .card:hover scale rules
 
 		img {
+			display: block;
+			width: 100%;
 			height: 100%;
-			transition: all 0.5s;
+			object-fit: cover;
+			object-position: 5% center;
+			transition: transform 0.5s ease;
+			will-change: transform; // Prevents sub-pixel layout jitter during zoom
 		}
 
 		&:hover {
 			cursor: pointer;
 
-			img {  
-				transform: scale(1.3);
-				-moz-transform: scale(1.3);
-				-webkit-transform: scale(1.3);
-				-o-transform: scale(1.3);
-				-ms-transform: scale(1.3);	
+			img {
+				transform: scale(1.3); // Scales ONLY the image inside the locked card
 			}
 		}
+
 		&__text {
 			position: absolute;
-			bottom: $spacing--large;
+			text-shadow: 2px 2px 4px $gray;
+			bottom: $spacing--medium;
 			padding-left: $spacing--medium;
+			z-index: 2; // Keeps text cleanly above the scaled image
 
 			&--title {
 				font-size: 18px;
@@ -389,24 +403,117 @@ embed {
 			}
 
 			&--desc {
-				//
+				font-weight: 100;
 			}
 		}
 	}
 }
 
-//page
+// HOME page
+.company {
+	width: 70%;
+	margin: 0 auto;
+	margin-bottom: $spacing--medium;
+
+	&__title {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px; 
+		
+		.company_img {
+			width: 40px;          /* Sets the small icon width */
+			height: 40px;         /* Sets the small icon height */
+			flex-shrink: 0;       /* Prevents the icon from getting squished by the text */
+			display: flex;        /* Centers the <img> inside the wrapper div */
+			align-items: center;
+
+			img {
+				width: 100%;      /* Forces the actual image to shrink to the 20px wrapper */
+				height: 100%;
+				object-fit: contain;
+				display: block; 
+			}
+		}
+
+		.company__name {
+			font-weight: 500;
+			font-size: 20px;
+			margin: 0;            /* Removes bottom margin so Flexbox centers it cleanly with the icon */
+			line-height: 1.2;
+		}
+	}
+	
+	&__list {
+		font-weight: 300px;
+		padding-left: 2.7em;
+
+		.company__item {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px; 
+			margin-bottom: $spacing--small;	
+			
+			.company__time {
+				color: $gray--light;
+				width: 180px;
+				flex-shrink: 0;
+			}
+			
+			.company__itemimg {
+				width: 25px;          /* Sets the small icon width */
+				height: 25px;         /* Sets the small icon height */
+				flex-shrink: 0;       /* Prevents the icon from getting squished by the text */
+				display: flex;        /* Centers the <img> inside the wrapper div */
+				align-items: center;
+
+				img {
+					width: 100%;      /* Forces the actual image to shrink to the 20px wrapper */
+					height: 100%;
+					object-fit: contain;
+					display: block; 
+				}
+			}
+
+			.company__itemtitle {
+				margin: 0;            /* Removes bottom margin so Flexbox centers it cleanly with the icon */
+				line-height: 1.2;
+			}
+		}
+	}
+
+	&__text {
+		width: 60%;
+		display: inline-block;
+		margin: $spacing--medium;
+
+		@media(max-width: $s__breakpoint--tablet--portrait) {
+			/* Portrait styles */
+			width: 60%;
+			margin: 0 auto;
+			margin-top: $spacing--medium;
+			margin-bottom: $spacing--medium;
+			display: block;
+		}
+	}
+	
+	@media(max-width: $s__breakpoint--tablet--portrait) {
+		/* Portrait styles */
+		height: auto;
+	}
+}
+
+// PASTIMES page
 .pastimes-card {
-	width: 80%;
+	width: 70%;
 	height: 150px;
 	margin: 0 auto;
-	border: 1px solid $gray;
+	//border: 1px solid $gray--light;
 	margin-bottom: $spacing--medium;
 	padding-bottom: $spacing--medium;
 	transition: 0.4s;
 
 	&:hover {
-		box-shadow: 3px 3px 20px $gray;
+		box-shadow: 3px 3px 20px $gray--light;
 	}
 
 	.pastimes__img {
@@ -469,7 +576,7 @@ embed {
 	margin: 0 auto;
 	margin-bottom: $spacing--medium;
 	padding: 15px;
-	width: 150px;
+	width: 200px;
 	height: 20px;
 	
 
@@ -486,13 +593,15 @@ embed {
 .introduction {
 	margin: 0 auto;
 	position: relative;
-	width: 80%;
+	gap: 60px;
+	width: 70%;
+	margin-left: auto;
+	margin-right: auto;	
 	padding: 10px;
 	
 	// image
 	.me--container {
 		margin: 0 auto;
-		margin-top: 100px;
 		width: 200px;
 		height: 200px;
 		border-radius: 50%;
@@ -506,24 +615,39 @@ embed {
 	}
 
 	.me--header {
+		font-family: $font-serif;
 		padding-top: $spacing--large;
-		padding-bottom: $spacing--large;
-		margin-left: auto;
-		margin-right: auto;	
-		text-align: center;
+		// padding-bottom: $spacing--large;
 
 		.name {
 			font-size: 50px;
 			font-weight: 400;
 			color: $jade;
-			padding-bottom: $spacing--small;	
+		}
+
+		.pronunciation {
+			font-size: 20px;
+			font-weight: 100;
+			padding-bottom: $spacing--medium;
+			color: $gray;
 		}
 
 		.description {
-			font-size: 22px;
-			font-weight: 300;
-			padding-bottom: $spacing--medium;
+			font-family: $font-sans;
+			font-size: 20px;
+			font-weight: 400;
+			margin-bottom: $spacing--medium;
+
+			img {
+				margin: 0 0.3em;
+				height: 1.2em;
+				flex-shrink: 0; /* Stops Flexbox from crushing the image */
+				object-fit: contain;
+				vertical-align: -0.25em;
+			}
 		}
+
+		
 	}
 }
 
@@ -608,7 +732,7 @@ embed {
 	-webkit-justify-content: flex-end;
 	justify-content: flex-end;
 	align-items: center;
-	margin-top: $spacing--large;
+	margin-top: $spacing--medium;
 
 	&__item {
 		margin-left: 2px;
@@ -667,3 +791,153 @@ embed {
 	}
 }
 
+Staticrypt
+.staticrypt-html {
+  height: 100%;
+}
+
+.staticrypt-body {
+  height: 100%;
+  margin: 0;
+}
+
+.staticrypt-content {
+  height: 100%;
+  margin-bottom: 1em;
+//   background: $jade;
+  font-family: $font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.staticrypt-page {
+  width: 80%;
+  padding: 8% 0 0;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.staticrypt-hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.staticrypt-title {
+  font-size: 1.5em;
+}
+
+.staticrypt-instructions {
+	font-weight: 400;
+	margin-top: -1em;
+	margin-bottom: 1em;
+}
+
+.staticrypt-form {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  max-width: 360px;
+  margin: 0 auto 10%;
+  padding: 45px;
+  text-align: center;
+//   box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+
+  input[type="password"],
+  input[type="text"] {
+    background: inherit;
+    border: 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: 0;
+    padding: 15px 30px 15px 15px;
+    width: 100%;
+
+    @media screen and (-webkit-min-device-pixel-ratio: 0) {
+      font-size: 16px;
+    }
+  }
+
+  .staticrypt-decrypt-button {
+    text-transform: uppercase;
+    outline: 0;
+    background: $jade;
+    width: 100%;
+    border: 0;
+	border-radius: 8px;
+    padding: 15px;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover,
+    &:active,
+    &:focus {
+      background: $jade;
+      filter: brightness(92%);
+    }
+  }
+}
+
+.staticrypt-password-container {
+  position: relative;
+  outline: 0;
+  background: #f2f2f2;
+  width: 100%;
+  border: 0;
+  margin: 0 0 15px;
+  box-sizing: border-box;
+}
+
+.staticrypt-toggle-password-visibility {
+  cursor: pointer;
+  height: 20px;
+  opacity: 0.6;
+  padding: 13px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+}
+
+label.staticrypt-remember {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1em;
+  font-weight:400;
+  text-align: left;
+
+  input[type="checkbox"] {
+    transform: scale(1.5);
+    margin-right: 1em;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.staticrypt-spinner-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.staticrypt-spinner {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  vertical-align: text-bottom;
+  border: 0.25em solid gray;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+  100% {
+    transform: rotate(360deg);
+  }
+}

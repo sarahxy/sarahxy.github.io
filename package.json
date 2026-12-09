@@ -16,6 +16,14 @@
     "browser-sync": "^3.0.4",
     "gulp": "^5.0.1",
     "gulp-sass": "^6.0.1",
-    "sass": "^1.108.2"
+    "sass": "^1.108.2",
+    "staticrypt": "^3.5.4"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "fsevents@2.3.3": true
   }
 }
