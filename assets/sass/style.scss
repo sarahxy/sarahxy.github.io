@@ -3,440 +3,389 @@
 @import url('https://fonts.googleapis.com/css?family=Mada:200,300,400,500,600,700,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 
-// Run the following command on Terminal from the "assets" folder to compile Sass:
-// sass --watch sass:css
-
-html, body {
-	margin: 0 auto;
-	max-width: $s__max-width;
-	font-family: $font-sans;
-	font-size: 18px;
-	font-weight: 400;
-	color: $black;
-}
-
-a {
-	color: inherit;
-	text-decoration: none;
-	transition: 0.4s;
-
-	&:visited {
-		//applies to all visited links
-		text-decoration: none;
-	}
-
-	&:hover {
-		cursor: pointer;
-		
-	}
-
-	&:active {
-		// applies to activated links
-	}
-}
-
-embed {
-	text-align: center;	
-	margin-bottom: $spacing--large;
-	box-shadow: 3px 3px 10px $black;
-	width: 60%;
-	height: 900px;
-
-	@media screen and (orientation:portrait) {
-		/* Portrait styles */
-		width: 100%;
-	}
-}
-
-.page {
-	width: 100%;
-	padding-top: $spacing--large;
-	padding-bottom: $spacing--large;
-
-	.page__header {
-		width: 100%;
-
-		.company__header {
-			margin-top: $spacing--medium;
-			margin-bottom: $spacing--small;
-			font-size: 20px;
-			font-weight: 800;
-			text-align: center;
-			color: $jade;
-		}
-
-		.pastimes__header {
-			padding: $spacing--large 0px;
-			font-size: 30px;
-			font-weight: 500;
-			text-align: center;
-		}
-
-		&--container {
-			display: flex;
-			justify-content: space-between;
-			align-items: flex-end;
-			padding: $spacing--large 0px;
-			
-			.page__header--text {
-				// hello
-				
-				.heading {
-					@media screen and (orientation:portrait) {
-						/* Portrait styles */
-						font-size: 45px;
-					}
-				}
-
-				.subheading {
-					@media screen and (orientation:portrait) {
-						/* Portrait styles */
-						font-size: 16px;
-					}
-				}
-			}
-
-			.page__header--imga {
-				width: 90%;
-				img {
-					width: 100%;
-				}
-			}
-
-			.page__header--img {
-				height: 160px;
-
-				img {
-					height: 100%;
-				}
-
-				#beci-logo {
-					@media screen and (orientation:portrait) {
-						width: 100%;
-						height: auto;
-					}
-				}
-
-				@media screen and (orientation:portrait) {
-					/* Portrait styles */
-					margin-top: $spacing--medium;
-					text-align: center;
-				}
-			}
-
-			@media screen and (orientation:portrait) {
-				/* Portrait styles */
-				display: block;
-			}
-		}
-	}
-
-	.page__details {
-		width: 100%;
-		margin-bottom: $spacing--large;
-
-		&--container {
-			display: flex;
-			justify-content: space-between;
-			width: 100%;
-			padding: $spacing--medium 0px;
-			
-			.page__details--item {
-				width: 30%;
-
-				@media screen and (orientation:portrait) {
-					/* Portrait styles */
-					width: 100%;
-					margin-bottom: $spacing--medium;
-				}
-			}
-
-			@media screen and (orientation:portrait) {
-				/* Portrait styles */
-				display: block;
-			}
-		}
-	}
-}
-
-.text-container {
-	width: 70%;
-	margin: 0 auto;
-
-	// used for main page title
-	.heading {
-		font-size: 50px;
-		font-weight: 600;
-	}
-
-	// used for header description
-	.subheading {
-		font-family: $font-serif;
-		font-size: 20px;
-
-		&--top {
-			margin-bottom: $spacing--medium;
-			font-weight: 300;
-			color: $jade;
-			border-left: 3px solid $jade;
-			padding-left: $spacing--small;
-		}
-
-		&--bottom {
-			margin-top: $spacing--small;
-			font-weight: 400;
-		}
-	}
-
-	// used for project titles within greater page
-	.subtitle {
-		font-size: 45px;
-		font-weight: 400;
-		padding-bottom: 20px;
-		margin-top: 150px;
-	}
-
-	// used for subsections in project
-	.title {
-		font-family: $font-serif;
-		font-size: 30px;
-		font-weight: 600;
-		padding-bottom: $spacing--medium;
-		padding-top: $spacing--large;
-		color: $jade;
-	}
-
-	// "mini" used for additional details
-	.minititle {
-		font-size: 13px;
-		font-weight: 500;
-		letter-spacing: 3px;
-		padding-bottom: 5px;
-		margin-bottom: $spacing--small;
-		border-bottom: 2px solid $black;
-	}
-
-	.minitext {
-		font-size: 16px;
-		font-weight: 300;
-	}
-
-	.text {
-		line-height: 1.8em;
-		margin-bottom: $spacing--medium;
-
-		a {
-			color: $jade;
-		
-			&:hover {
-				opacity: 0.5;
-				background: none;
-			}
-		}
-	}
-
-	.caption {
-		text-align: center;
-		font-size: 13px;
-		font-style: italic;
-		font-weight: 400;
-		color: $gray--light;
-	}
-
-	/* Portrait */
-	@media screen and (orientation:portrait) {
-		/* Portrait styles */
-	}
-	/* Landscape */
-	@media screen and (orientation:landscape) {
-		/* Landscape styles */
-	}
-}
-
-.img-container {
-	margin-bottom: $spacing--large;
-	width: 100%;
-	text-align: center;
-
-	img {
-		width: 100%;
-		box-shadow: 3px 3px 20px $gray;
-
-		@media screen and (orientation:portrait) {
-			/* Portrait styles */
-			width: 100%;
-		}
-	}
-
-	iframe {
-		@media screen and (orientation:portrait) {
-			/* Portrait styles */
-			width: 300px;
-			height: 230px;
-		}
-	}
-
-	&--full {
-		img {
-			width: 100%;
-		}
-	}
-
-	&--small {
-		img {
-			width: 30%;
-			
-			@media screen and (orientation:portrait) {
-				/* Portrait styles */
-				width: 100%;
-			}
-		}
-	}
-
-}
-
-.no-shadow {
-	img {
-		box-shadow: none;
-	}
-}
-
-
-
-.carousel-navigator {
-	text-align: center;
-	transition: 0.2s;
-	margin-top: $spacing--small;
-	margin-bottom: $spacing--small;
-
-	.carousel-navigator--item {
-		margin: 0 auto;
-		display: inline-block;
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: $black;
-
-		&:hover {
-			cursor: pointer;
-			
-			border: 1px solid $gray;
-			background-color: white;
-		}
-	}
-}
-
-.sixteen-nine {
-	@include aspect-ratio(16, 9);
-}
-
-.carousel-container {
-	margin: 0 auto;
-	border: 30px solid $black;
-	border-radius: 5px;
-	overflow: scroll;
-	margin-bottom: $spacing--small;
-
-	img {
-		width: 100%;
-	}
-
-	@media(max-width: $s__breakpoint--tablet--portrait) {
-		border: 15px solid $black;
-	}
-}
-
-#syncfab-page {
-	text-align: center;
-	font-weight: 400;
-	font-size: 18px;
-}
-
-.card-container {
-	width: 75%;
-	margin-left: auto;
-	margin-right: auto;
-	margin-bottom: $spacing--large;
-	color: white;
-	display: flex;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 24px;
-	// border: 1px solid red;
-	
-
-	@media(max-width: 855px) {
-		width: 80%;
-	}
-
-	.card {
-		box-sizing: border-box; // Prevents padding/borders from adding to width/height
-		height: 275px;
-		min-height: 275px;
-		max-height: 275px;
-		width: 275px;
-		flex: 0 0 275px;
-		position: relative;
-		overflow: hidden;
-		transform: none !important; // Blocks any global .card:hover scale rules
-
-		img {
-			display: block;
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			object-position: 5% center;
-			transition: transform 0.5s ease;
-			will-change: transform; // Prevents sub-pixel layout jitter during zoom
-		}
-
-		&:hover {
-			cursor: pointer;
-
-			img {
-				transform: scale(1.3); // Scales ONLY the image inside the locked card
-			}
-		}
-
-		&__text {
-			position: absolute;
-			text-shadow: 2px 2px 4px $gray;
-			bottom: $spacing--medium;
-			padding-left: $spacing--medium;
-			z-index: 2; // Keeps text cleanly above the scaled image
-
-			&--title {
-				font-size: 18px;
-				font-weight: 500;
-			}
-
-			&--desc {
-				font-weight: 100;
-			}
-		}
-	}
-}
-
-// Case Studies Section
-// Parent stack container
-.casestudy-list {
+%section-container {
   width: 70%;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: $spacing--small; // Clean, even spacing between cards
 
   @media (max-width: $s__breakpoint--tablet--portrait) {
     width: 85%;
   }
 }
 
+@mixin icon-box($size) {
+  width: $size;
+  height: $size;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+// ==========================================================================
+// Base Styles
+// ==========================================================================
+html, body {
+  margin: 0 auto;
+  max-width: $s__max-width;
+  font-family: $font-sans;
+  font-size: 18px;
+  font-weight: 400;
+  color: $black;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.4s;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+embed {
+  display: block;
+  margin: 0 auto $spacing--large;
+  box-shadow: 3px 3px 10px $black;
+  width: 60%;
+  height: 900px;
+
+  @media screen and (orientation: portrait) {
+    width: 100%;
+  }
+}
+
+// ==========================================================================
+// Layout & Typography
+// ==========================================================================
+.page {
+  width: 100%;
+  padding: $spacing--large 0;
+
+  .company__header {
+    margin: $spacing--medium 0 $spacing--small;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: $jade;
+  }
+
+  .pastimes__header {
+    padding: $spacing--large 0;
+    font-size: 30px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  &__header--container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; // Vertically centers text and image (no flex-end overriding it)
+    gap: $spacing--large;
+    padding: $spacing--large 0;
+
+    .page__header--text {
+      flex: 1;
+      min-width: 0;
+
+      > :first-child {
+        margin-top: 0;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .page__header--img,
+    .page__header--imga {
+      flex: 0 0 35%; // Adjust percentage (e.g., 30%–45%) to set your preferred image size
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    }
+
+    @media (max-width: $s__breakpoint--tablet--portrait) {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .heading {
+        font-size: 45px;
+      }
+
+      .subheading {
+        font-size: 16px;
+      }
+
+      .page__header--img,
+      .page__header--imga {
+        flex: none;
+        width: 100%;
+        margin-top: $spacing--medium;
+        justify-content: center;
+
+        #beci-logo {
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+  }
+
+  &__details {
+    width: 100%;
+    margin-bottom: $spacing--large;
+
+    &--container {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: $spacing--medium 0;
+
+      @media (max-width: $s__breakpoint--tablet--portrait) {
+        display: block;
+      }
+    }
+
+    &--item {
+      width: 30%;
+
+      @media (max-width: $s__breakpoint--tablet--portrait) {
+        width: 100%;
+        margin-bottom: $spacing--medium;
+      }
+    }
+  }
+}
+
+.text-container {
+  @extend %section-container;
+
+  .heading {
+    font-size: 50px;
+    font-weight: 600;
+  }
+
+  .subheading {
+    font-family: $font-serif;
+    font-size: 20px;
+
+    &--top {
+      margin-bottom: $spacing--medium;
+      font-weight: 300;
+      color: $jade;
+      border-left: 3px solid $jade;
+      padding-left: $spacing--small;
+    }
+
+    &--bottom {
+      margin-top: $spacing--small;
+      font-weight: 400;
+    }
+  }
+
+  .subtitle {
+    font-size: 45px;
+    font-weight: 400;
+    padding-bottom: 20px;
+    margin-top: 150px;
+  }
+
+  .title {
+    font-family: $font-serif;
+    font-size: 30px;
+    font-weight: 600;
+    padding: $spacing--large 0 $spacing--medium;
+    color: $jade;
+  }
+
+  .minititle {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    padding-bottom: 5px;
+    margin-bottom: $spacing--small;
+    border-bottom: 2px solid $black;
+  }
+
+  .minitext {
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  .text {
+    line-height: 1.8em;
+    margin-bottom: $spacing--medium;
+
+    a {
+      color: $jade;
+      &:hover { opacity: 0.5; }
+    }
+  }
+
+  .caption {
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    color: $gray--light;
+  }
+}
+
+// ==========================================================================
+// Media & Carousels
+// ==========================================================================
+.img-container {
+  margin-bottom: $spacing--large;
+  width: 100%;
+  text-align: center;
+
+  img {
+    width: 100%;
+    box-shadow: 3px 3px 20px $gray;
+  }
+
+  &--small img {
+    width: 30%;
+
+    @media screen and (orientation: portrait) {
+      width: 100%;
+    }
+  }
+
+  iframe {
+    @media screen and (orientation: portrait) {
+      width: 300px;
+      height: 230px;
+    }
+  }
+}
+
+.no-shadow img {
+  box-shadow: none;
+}
+
+.sixteen-nine {
+  @include aspect-ratio(16, 9);
+}
+
+.carousel-container {
+  margin: 0 auto $spacing--small;
+  border: 30px solid $black;
+  border-radius: 5px;
+  overflow: scroll;
+
+  img { width: 100%; }
+
+  @media (max-width: $s__breakpoint--tablet--portrait) {
+    border-width: 15px;
+  }
+}
+
+.carousel-navigator {
+  text-align: center;
+  margin: $spacing--small 0;
+
+  &--item {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $black;
+    transition: 0.2s;
+
+    &:hover {
+      cursor: pointer;
+      border: 1px solid $gray;
+      background-color: white;
+    }
+  }
+}
+
+// ==========================================================================
+// Cards & Case Studies
+// ==========================================================================
+.card-container {
+  width: 75%;
+  margin: 0 auto $spacing--large;
+  color: white;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+
+  @media (max-width: 855px) {
+    width: 80%;
+  }
+
+  .card {
+    box-sizing: border-box;
+    width: 275px;
+    height: 275px;
+    flex: 0 0 275px;
+    position: relative;
+    overflow: hidden;
+    transform: none !important;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 5% center;
+      transition: transform 0.5s ease;
+      will-change: transform;
+    }
+
+    &:hover {
+      cursor: pointer;
+      img { transform: scale(1.3); }
+    }
+
+    &__text {
+      position: absolute;
+      text-shadow: 2px 2px 4px $gray;
+      bottom: $spacing--medium;
+      padding-left: $spacing--medium;
+      z-index: 2;
+
+      &--title {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      &--desc {
+        font-weight: 100;
+      }
+    }
+  }
+}
+
+.casestudy-list {
+  @extend %section-container;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing--small;
+}
+
 .casestudy {
   display: flex;
-  align-items: center; // Vertically centers text block with the image
-  gap: $spacing--large; // Consistent space between image and text
+  align-items: center;
+  gap: $spacing--large;
   padding: $spacing--medium;
   box-sizing: border-box;
+  border: 1px solid #ddd;
   border-radius: 8px;
   transition: box-shadow 0.3s ease;
 
@@ -444,35 +393,40 @@ embed {
     box-shadow: 3px 3px 20px $gray--light;
   }
 
-  // Optional modifier to put Image on Right & Text on Left
+  &.reveal-on-scroll {
+    opacity: 0;
+  }
+
   &--reverse {
     flex-direction: row-reverse;
   }
 
   &__img {
-	flex: 0 0 320px;
-	height: 210px;
-	overflow: hidden;
-	border-radius: 6px;
+    flex: 0 0 320px; // Keeps the left/right image column aligned across all cards
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
 
-		img {
-			display: block;
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			object-position: center top; // Anchors the top edge of your UI mockup; crops only from the bottom
-		}
-	}
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 220px; // Adjust this number (e.g., 160px–200px) to control max height
+      height: auto;
+      border-radius: 6px;
+    }
+  }
 
   &__text {
-    flex: 1;       // Fills the remaining width evenly
-    min-width: 0;  // Prevents long text from breaking flex layout
+    flex: 1;
+    min-width: 0;
   }
 
   &__title {
     font-weight: 400;
     font-size: 30px;
-    margin: 0 0 $spacing--small 0;
+    margin: 0 0 $spacing--small;
   }
 
   &__desc {
@@ -480,7 +434,6 @@ embed {
     line-height: 1.5;
   }
 
-  // Tablet Portrait & Mobile: Stack vertically (Image always on top)
   @media (max-width: $s__breakpoint--tablet--portrait) {
     flex-direction: column;
     align-items: flex-start;
@@ -498,349 +451,276 @@ embed {
   }
 }
 
-// HOME page
+// ==========================================================================
+// Home & Pastimes
+// ==========================================================================
+.introduction {
+  @extend %section-container;
+  position: relative;
+  padding: 10px;
+
+  .me--container {
+    margin: 0 auto;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    img {
+      position: relative;
+      right: 25%;
+      height: 100%;
+    }
+  }
+
+  .me--header {
+    font-family: $font-serif;
+    padding-top: $spacing--large;
+
+    .name {
+      font-size: 50px;
+      font-weight: 400;
+      color: $jade;
+    }
+
+    .pronunciation {
+      font-size: 20px;
+      font-weight: 100;
+      padding-bottom: $spacing--medium;
+      color: $gray;
+    }
+
+    .description {
+      font-family: $font-sans;
+      font-size: 20px;
+      margin-bottom: $spacing--medium;
+
+      img {
+        margin: 0 0.3em;
+        height: 1.2em;
+        vertical-align: -0.25em;
+      }
+    }
+  }
+}
+
 .company {
-	width: 70%;
-	margin: 0 auto;
-	margin-bottom: $spacing--medium;
+  @extend %section-container;
+  margin-bottom: $spacing--medium;
 
-	&__title {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px; 
-		
-		.company_img {
-			width: 40px;          /* Sets the small icon width */
-			height: 40px;         /* Sets the small icon height */
-			flex-shrink: 0;       /* Prevents the icon from getting squished by the text */
-			display: flex;        /* Centers the <img> inside the wrapper div */
-			align-items: center;
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 
-			img {
-				width: 100%;      /* Forces the actual image to shrink to the 20px wrapper */
-				height: 100%;
-				object-fit: contain;
-				display: block; 
-			}
-		}
+    .company_img { @include icon-box(40px); }
 
-		.company__name {
-			font-weight: 500;
-			font-size: 20px;
-			margin: 0;            /* Removes bottom margin so Flexbox centers it cleanly with the icon */
-			line-height: 1.2;
-		}
-	}
-	
-	&__list {
-		font-weight: 300px;
-		padding-left: 2.7em;
+    .company__name {
+      font-weight: 500;
+      font-size: 20px;
+      margin: 0;
+      line-height: 1.2;
+    }
+  }
 
-		.company__item {
-			display: inline-flex;
-			align-items: center;
-			gap: 8px; 
-			margin-bottom: $spacing--small;	
-			
-			.company__time {
-				color: $gray--light;
-				width: 180px;
-				flex-shrink: 0;
-			}
-			
-			.company__itemimg {
-				width: 25px;          /* Sets the small icon width */
-				height: 25px;         /* Sets the small icon height */
-				flex-shrink: 0;       /* Prevents the icon from getting squished by the text */
-				display: flex;        /* Centers the <img> inside the wrapper div */
-				align-items: center;
+  &__list {
+    font-weight: 300;
+    padding-left: 2.7em;
 
-				img {
-					width: 100%;      /* Forces the actual image to shrink to the 20px wrapper */
-					height: 100%;
-					object-fit: contain;
-					display: block; 
-				}
-			}
+    .company__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: $spacing--small;
 
-			.company__itemtitle {
-				margin: 0;            /* Removes bottom margin so Flexbox centers it cleanly with the icon */
-				line-height: 1.2;
-			}
-		}
+      .company__time {
+        color: $gray--light;
+        width: 180px;
+        flex-shrink: 0;
+      }
+
+      .company__itemimg {
+		@include icon-box(25px);
 	}
 
-	&__text {
-		width: 60%;
-		display: inline-block;
-		margin: $spacing--medium;
-
-		@media(max-width: $s__breakpoint--tablet--portrait) {
-			/* Portrait styles */
-			width: 60%;
-			margin: 0 auto;
-			margin-top: $spacing--medium;
-			margin-bottom: $spacing--medium;
-			display: block;
-		}
-	}
-	
-	@media(max-width: $s__breakpoint--tablet--portrait) {
-		/* Portrait styles */
-		height: auto;
-	}
+      .company__itemtitle {
+        margin: 0;
+        line-height: 1.2;
+      }
+    }
+  }
 }
 
-// PASTIMES page
 .pastimes-card {
-	width: 70%;
-	//height: 175px;
-	margin: 0 auto;
-	//border: 1px solid $gray--light;
-	margin-bottom: $spacing--medium;
-	padding-bottom: $spacing--small;
-	transition: 0.4s;
+  @extend %section-container;
+  display: flex;
+  align-items: center;
+  gap: $spacing--medium;
+  margin-bottom: $spacing--medium;
+  padding: $spacing--medium;
+  box-sizing: border-box;
+  transition: 0.4s;
 
-	&:hover {
-		box-shadow: 3px 3px 20px $gray--light;
-	}
+  &:hover {
+    box-shadow: 3px 3px 20px $gray--light;
+  }
 
-	.pastimes__img {
-		width: 20%;
-		display: inline-block;
-		margin: $spacing--medium;
+  .pastimes__img {
+    flex: 0 0 180px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	// height: 180px;
 
-		img {
-			width: 100%;
-		}
-
-		@media(max-width: $s__breakpoint--tablet--portrait) {
-			/* Portrait styles */
-			width: 60%;
-			margin: 0 auto;
-			padding-top: $spacing--medium;
-			display: block;
-		}
-	}
-
-	.pastimes__text {
-		width: 60%;
-		display: inline-block;
-		margin: $spacing--medium;
-
-		.pastimes__title {
-			font-weight: 400;
-			font-size: 30px;
-			margin-bottom: $spacing--small;
-		}
-
-		.pastimes__desc {
-			//
-		}
-
-		@media(max-width: $s__breakpoint--tablet--portrait) {
-			/* Portrait styles */
-			width: 60%;
-			margin: 0 auto;
-			margin-top: $spacing--medium;
-			margin-bottom: $spacing--medium;
-			display: block;
-		}
-	}
-	
-	@media(max-width: $s__breakpoint--tablet--portrait) {
-		/* Portrait styles */
+    img {
+		width: 100%;
 		height: auto;
+    //   height: 100%;
+    //   object-fit: cover;
+      border-radius: 6px;
+      display: block; // Removes invisible baseline gap under images
 	}
+  }
+
+  .pastimes__text {
+    flex: 1;
+	min-width: 0; // Prevents long text from pushing past container width
+
+    .pastimes__title {
+      font-weight: 400;
+      font-size: 30px;
+      margin-bottom: $spacing--small;
+    }
+	
+	.pastimes__desc,
+    p:last-child {
+      margin: 0; // Removes trailing margin so vertical centering is exact
+      line-height: 1.5;
+    }
+
+	// If there are multiple paragraphs, only add spacing between them—never below the last one
+    p + p {
+      margin-top: $spacing--small;
+    }
+  }
+
+
+  @media (max-width: $s__breakpoint--tablet--portrait) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .pastimes__img {
+      flex: none;
+      width: 100%;
+      height: 200px;
+    }
+  }
 }
-
+// ==========================================================================
+// UI Components (Nav, Footer, Buttons, Popups)
+// ==========================================================================
 .button {
+	display: block;
 	text-align: center;
-
 	border-radius: 35px;
 	border: 1px solid white;
 	color: white;
 	background: $jade;
-
-	margin: 0 auto;
-	margin-bottom: $spacing--medium;
+	margin: 0 auto $spacing--medium;
 	padding: 15px;
 	width: 200px;
-	height: 20px;
-	
 
 	&:hover {
 		cursor: pointer;
-		border: 1px solid $jade;
+		border-color: $jade;
 		color: $jade;
 		background: white;
-	}			
-}
-
-
-// homepage
-.introduction {
-	margin: 0 auto;
-	position: relative;
-	gap: 60px;
-	width: 70%;
-	margin-left: auto;
-	margin-right: auto;	
-	padding: 10px;
-	
-	// image
-	.me--container {
-		margin: 0 auto;
-		width: 200px;
-		height: 200px;
-		border-radius: 50%;
-		overflow: hidden;
-
-		img {
-			position: relative;
-			right: 25%;
-			height: 100%;
-		}
-	}
-
-	.me--header {
-		font-family: $font-serif;
-		padding-top: $spacing--large;
-		// padding-bottom: $spacing--large;
-
-		.name {
-			font-size: 50px;
-			font-weight: 400;
-			color: $jade;
-		}
-
-		.pronunciation {
-			font-size: 20px;
-			font-weight: 100;
-			padding-bottom: $spacing--medium;
-			color: $gray;
-		}
-
-		.description {
-			font-family: $font-sans;
-			font-size: 20px;
-			font-weight: 400;
-			margin-bottom: $spacing--medium;
-
-			img {
-				margin: 0 0.3em;
-				height: 1.2em;
-				flex-shrink: 0; /* Stops Flexbox from crushing the image */
-				object-fit: contain;
-				vertical-align: -0.25em;
-			}
-		}
-
-		
 	}
 }
-
-#email {
-	margin-right: $spacing--small;
-	font-size: 15px;
-
-	&:hover {
-		cursor: pointer;
-	}
-}
-
-// navigation bar
 .nav {
 	height: 30px;
 	width: 100%;
-	padding: 15px 0px;
+	padding: 15px 0;
 	position: fixed;
 	top: 0;
 	left: 0;
 	transition: 0.6s;
-	font-weight: 400;
 	z-index: 100;
 	
-	.nav__container {
+	&.active {
+		background: white;
+		box-shadow: 0 3px 10px $gray;
+	}
+	
+	&__container {
 		width: 80%;
 		margin: 0 auto;
 		display: flex;
-		flex-direction: row;
 		align-items: center;
-		justify-content: flex-start;
-		
 
 		.logo {
 			img {
 				height: 30px;
 				transition: 0.4s;
 			}
-
-			&:hover {
-				img {
-					-webkit-transform: rotate(450deg);
-					-moz-transform: rotate(450deg);
-					-o-transform: rotate(450deg);
-					transform: rotate(450deg);
-				}
+			
+			&:hover img {
+				transform: rotate(450deg);
 			}
 		}
 		
 		.nav__items {
 			display: flex;
-			
+		
 			.nav__item {
 				font-size: 13px;
 				margin-left: $spacing--medium;
-
-				a:hover {
+			
+				a:hover, .current {
 					color: $jade;
+				}
+
+				.current {
+					font-weight: 700;
 				}
 			}
 		}
 	}
 }
 
-.current {
-	font-weight: 700;
-	color: $jade;
-}
-
-.active {
-	color: inherit;
-	background: white;
-	box-shadow: 0px 3px 10px $gray;
-}
-
-// footer bar
 .footer {
-	display: -webkit-flex;
 	display: flex;
-	-webkit-flex-direction: row;
-	flex-direction: row;
-	-webkit-justify-content: flex-end;
 	justify-content: flex-end;
 	align-items: center;
 	margin-top: $spacing--medium;
-
+	
 	&__item {
 		margin-left: 2px;
 		color: $gray;
 		transition: 0.4s;
-
+		
 		img {
-			height: 30px;
-			opacity: 0.5;
-			transition: 0.4s;
-
+		height: 30px;
+		opacity: 0.5;
+		transition: 0.4s;
+		
 			&:hover {
 				opacity: 1;
 			}
 		}
-
+		
 		&:hover {
 			color: $black;
 		}
+	}
+}
+
+#email {
+	margin-right: $spacing--small;
+	font-size: 15px;
+	
+	&:hover {
+		cursor: pointer;
 	}
 }
 
@@ -848,7 +728,7 @@ embed {
 	width: 100%;
 	height: $spacing--medium;
 	text-align: center;
-
+	
 	.popup {
 		visibility: hidden;
 		background-color: $jade;
@@ -856,177 +736,144 @@ embed {
 		opacity: 0.7;
 		border-radius: 5px;
 		width: 50px;
-		text-align: center;
 		margin: 0 auto;
 		padding: $spacing--small;
 		z-index: 1;
-	
-		.show {
+		
+		&.show {
 			visibility: visible;
-			-webkit-animation: fadeIn 1s;
 			animation: fadeIn 1s;
-		}
-	
-		/* Add animation (fade in the popup) */
-		@-webkit-keyframes fadeIn {
-			from {opacity: 0;} 
-			to {opacity: 1;}
-		}
-	
-		@keyframes fadeIn {
-			from {opacity: 0;}
-			to {opacity:1 ;}
 		}
 	}
 }
 
-Staticrypt
-.staticrypt-html {
-  height: 100%;
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
-
+// ==========================================================================
+// Staticrypt (Move to vendors/_staticrypt.scss if desired)
+// ==========================================================================
+.staticrypt-html,
 .staticrypt-body {
-  height: 100%;
-  margin: 0;
+	height: 100%;
+	margin: 0;
 }
-
 .staticrypt-content {
-  height: 100%;
-  margin-bottom: 1em;
-//   background: $jade;
-  font-family: $font-sans;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	height: 100%;
+	margin-bottom: 1em;
+	font-family: $font-sans;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
-
 .staticrypt-page {
-  width: 80%;
-  padding: 8% 0 0;
-  margin: auto;
-  box-sizing: border-box;
+	width: 80%;
+	padding: 8% 0 0;
+	margin: auto;
+	box-sizing: border-box;
 }
-
 .staticrypt-hr {
-  margin: 20px 0;
-  border: 0;
-  border-top: 1px solid #eee;
+	margin: 20px 0;
+	border: 0;
+	border-top: 1px solid #eee;
 }
-
-.staticrypt-title {
-  font-size: 1.5em;
-}
-
+.staticrypt-title { font-size: 1.5em; }
 .staticrypt-instructions {
 	font-weight: 400;
-	margin-top: -1em;
-	margin-bottom: 1em;
+	margin: -1em 0 1em;
 }
-
 .staticrypt-form {
-  position: relative;
-  z-index: 1;
-  background: #ffffff;
-  max-width: 360px;
-  margin: 0 auto 10%;
-  padding: 45px;
-  text-align: center;
-//   box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+	position: relative;
+	z-index: 1;
+	background: #ffffff;
+	max-width: 360px;
+	margin: 0 auto 10%;
+	padding: 45px;
+	text-align: center;
 
-  input[type="password"],
-  input[type="text"] {
-    background: inherit;
-    border: 0;
-    box-sizing: border-box;
-    font-size: 14px;
-    outline: 0;
-    padding: 15px 30px 15px 15px;
-    width: 100%;
-
-    @media screen and (-webkit-min-device-pixel-ratio: 0) {
-      font-size: 16px;
-    }
-  }
-
-  .staticrypt-decrypt-button {
-    text-transform: uppercase;
-    outline: 0;
-    background: $jade;
-    width: 100%;
-    border: 0;
-	border-radius: 8px;
-    padding: 15px;
-    color: #ffffff;
-    font-size: 14px;
-    cursor: pointer;
-
-    &:hover,
-    &:active,
-    &:focus {
-      background: $jade;
-      filter: brightness(92%);
-    }
-  }
+	input[type="password"],
+	input[type="text"] {
+		background: inherit;
+		border: 0;
+		box-sizing: border-box;
+		font-size: 16px;
+		outline: 0;
+		padding: 15px 30px 15px 15px;
+		width: 100%;
+	}
+	.staticrypt-decrypt-button {
+		text-transform: uppercase;
+		outline: 0;
+		background: $jade;
+		width: 100%;
+		border: 0;
+		border-radius: 8px;
+		padding: 15px;
+		color: #ffffff;
+		font-size: 14px;
+		cursor: pointer;
+		
+		&:hover,
+		&:active,
+		&:focus {
+			filter: brightness(92%);
+		}
+	}
 }
 
 .staticrypt-password-container {
-  position: relative;
-  outline: 0;
-  background: #f2f2f2;
-  width: 100%;
-  border: 0;
-  margin: 0 0 15px;
-  box-sizing: border-box;
+	position: relative;
+	background: #f2f2f2;
+	width: 100%;
+	margin: 0 0 15px;
+	box-sizing: border-box;
 }
-
 .staticrypt-toggle-password-visibility {
-  cursor: pointer;
-  height: 20px;
-  opacity: 0.6;
-  padding: 13px;
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
+	cursor: pointer;
+	height: 20px;
+	opacity: 0.6;
+	padding: 13px;
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 20px;
 }
 
 label.staticrypt-remember {
-  display: flex;
-  align-items: center;
-  margin-bottom: 1em;
-  font-weight:400;
-  text-align: left;
+	display: flex;
+	align-items: center;
+	margin-bottom: 1em;
+	font-weight: 400;
+	text-align: left;
 
-  input[type="checkbox"] {
-    transform: scale(1.5);
-    margin-right: 1em;
-  }
+	input[type="checkbox"] {
+		transform: scale(1.5);
+		margin-right: 1em;
+	}
 }
 
 .hidden {
-  display: none !important;
+	display: none !important;
 }
 
 .staticrypt-spinner-container {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .staticrypt-spinner {
-  display: inline-block;
-  width: 2rem;
-  height: 2rem;
-  vertical-align: text-bottom;
-  border: 0.25em solid gray;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spinner-border 0.75s linear infinite;
+	display: inline-block;
+	width: 2rem;
+	height: 2rem;
+	border: 0.25em solid gray;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: spinner-border 0.75s linear infinite;
 }
 
 @keyframes spinner-border {
-  100% {
-    transform: rotate(360deg);
-  }
+100% { transform: rotate(360deg); }
 }

@@ -1,5 +1,15 @@
 @import url("https://fonts.googleapis.com/css?family=Mada:200,300,400,500,600,700,900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
+.pastimes-card, .company, .introduction, .casestudy-list, .text-container {
+  width: 70%;
+  margin: 0 auto;
+}
+@media (max-width: 865px) {
+  .pastimes-card, .company, .introduction, .casestudy-list, .text-container {
+    width: 85%;
+  }
+}
+
 html, body {
   margin: 0 auto;
   max-width: 1280px;
@@ -14,128 +24,119 @@ a {
   text-decoration: none;
   transition: 0.4s;
 }
-a:visited {
-  text-decoration: none;
-}
 a:hover {
   cursor: pointer;
 }
+
 embed {
-  text-align: center;
-  margin-bottom: 50px;
+  display: block;
+  margin: 0 auto 50px;
   box-shadow: 3px 3px 10px #444444;
   width: 60%;
   height: 900px;
 }
 @media screen and (orientation: portrait) {
   embed {
-    /* Portrait styles */
     width: 100%;
   }
 }
 
 .page {
   width: 100%;
-  padding-top: 50px;
-  padding-bottom: 50px;
+  padding: 50px 0;
 }
-.page .page__header {
-  width: 100%;
-}
-.page .page__header .company__header {
-  margin-top: 30px;
-  margin-bottom: 10px;
+.page .company__header {
+  margin: 30px 0 16px;
   font-size: 20px;
   font-weight: 800;
   text-align: center;
   color: #6da67a;
 }
-.page .page__header .pastimes__header {
-  padding: 50px 0px;
+.page .pastimes__header {
+  padding: 50px 0;
   font-size: 30px;
   font-weight: 500;
   text-align: center;
 }
-.page .page__header--container {
+.page__header--container {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  padding: 50px 0px;
+  align-items: center;
+  gap: 50px;
+  padding: 50px 0;
 }
-@media screen and (orientation: portrait) {
-  .page .page__header--container .page__header--text .heading {
-    /* Portrait styles */
+.page__header--container .page__header--text {
+  flex: 1;
+  min-width: 0;
+}
+.page__header--container .page__header--text > :first-child {
+  margin-top: 0;
+}
+.page__header--container .page__header--text > :last-child {
+  margin-bottom: 0;
+}
+.page__header--container .page__header--img,
+.page__header--container .page__header--imga {
+  flex: 0 0 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page__header--container .page__header--img img,
+.page__header--container .page__header--imga img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 865px) {
+  .page__header--container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page__header--container .heading {
     font-size: 45px;
   }
-}
-@media screen and (orientation: portrait) {
-  .page .page__header--container .page__header--text .subheading {
-    /* Portrait styles */
+  .page__header--container .subheading {
     font-size: 16px;
   }
-}
-.page .page__header--container .page__header--imga {
-  width: 90%;
-}
-.page .page__header--container .page__header--imga img {
-  width: 100%;
-}
-.page .page__header--container .page__header--img {
-  height: 160px;
-}
-.page .page__header--container .page__header--img img {
-  height: 100%;
-}
-@media screen and (orientation: portrait) {
-  .page .page__header--container .page__header--img #beci-logo {
+  .page__header--container .page__header--img,
+  .page__header--container .page__header--imga {
+    flex: none;
+    width: 100%;
+    margin-top: 30px;
+    justify-content: center;
+  }
+  .page__header--container .page__header--img #beci-logo,
+  .page__header--container .page__header--imga #beci-logo {
     width: 100%;
     height: auto;
   }
 }
-@media screen and (orientation: portrait) {
-  .page .page__header--container .page__header--img {
-    /* Portrait styles */
-    margin-top: 30px;
-    text-align: center;
-  }
-}
-@media screen and (orientation: portrait) {
-  .page .page__header--container {
-    /* Portrait styles */
-    display: block;
-  }
-}
-.page .page__details {
+.page__details {
   width: 100%;
   margin-bottom: 50px;
 }
-.page .page__details--container {
+.page__details--container {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  padding: 30px 0px;
+  padding: 30px 0;
 }
-.page .page__details--container .page__details--item {
+@media (max-width: 865px) {
+  .page__details--container {
+    display: block;
+  }
+}
+.page__details--item {
   width: 30%;
 }
-@media screen and (orientation: portrait) {
-  .page .page__details--container .page__details--item {
-    /* Portrait styles */
+@media (max-width: 865px) {
+  .page__details--item {
     width: 100%;
     margin-bottom: 30px;
   }
 }
-@media screen and (orientation: portrait) {
-  .page .page__details--container {
-    /* Portrait styles */
-    display: block;
-  }
-}
 
-.text-container {
-  width: 70%;
-  margin: 0 auto;
-}
 .text-container .heading {
   font-size: 50px;
   font-weight: 600;
@@ -149,10 +150,10 @@ embed {
   font-weight: 300;
   color: #6da67a;
   border-left: 3px solid #6da67a;
-  padding-left: 10px;
+  padding-left: 16px;
 }
 .text-container .subheading--bottom {
-  margin-top: 10px;
+  margin-top: 16px;
   font-weight: 400;
 }
 .text-container .subtitle {
@@ -165,8 +166,7 @@ embed {
   font-family: "Lora", serif;
   font-size: 30px;
   font-weight: 600;
-  padding-bottom: 30px;
-  padding-top: 50px;
+  padding: 50px 0 30px;
   color: #6da67a;
 }
 .text-container .minititle {
@@ -174,7 +174,7 @@ embed {
   font-weight: 500;
   letter-spacing: 3px;
   padding-bottom: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   border-bottom: 2px solid #444444;
 }
 .text-container .minitext {
@@ -190,30 +190,12 @@ embed {
 }
 .text-container .text a:hover {
   opacity: 0.5;
-  background: none;
 }
 .text-container .caption {
   text-align: center;
   font-size: 13px;
   font-style: italic;
-  font-weight: 400;
   color: #aaaaaa;
-}
-.text-container {
-  /* Portrait */
-}
-@media screen and (orientation: portrait) {
-  .text-container {
-    /* Portrait styles */
-  }
-}
-.text-container {
-  /* Landscape */
-}
-@media screen and (orientation: landscape) {
-  .text-container {
-    /* Landscape styles */
-  }
 }
 
 .img-container {
@@ -225,54 +207,23 @@ embed {
   width: 100%;
   box-shadow: 3px 3px 20px #747474;
 }
-@media screen and (orientation: portrait) {
-  .img-container img {
-    /* Portrait styles */
-    width: 100%;
-  }
-}
-@media screen and (orientation: portrait) {
-  .img-container iframe {
-    /* Portrait styles */
-    width: 300px;
-    height: 230px;
-  }
-}
-.img-container--full img {
-  width: 100%;
-}
 .img-container--small img {
   width: 30%;
 }
 @media screen and (orientation: portrait) {
   .img-container--small img {
-    /* Portrait styles */
     width: 100%;
+  }
+}
+@media screen and (orientation: portrait) {
+  .img-container iframe {
+    width: 300px;
+    height: 230px;
   }
 }
 
 .no-shadow img {
   box-shadow: none;
-}
-
-.carousel-navigator {
-  text-align: center;
-  transition: 0.2s;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-.carousel-navigator .carousel-navigator--item {
-  margin: 0 auto;
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #444444;
-}
-.carousel-navigator .carousel-navigator--item:hover {
-  cursor: pointer;
-  border: 1px solid #747474;
-  background-color: white;
 }
 
 .sixteen-nine {
@@ -293,32 +244,41 @@ embed {
 }
 
 .carousel-container {
-  margin: 0 auto;
+  margin: 0 auto 16px;
   border: 30px solid #444444;
   border-radius: 5px;
   overflow: scroll;
-  margin-bottom: 10px;
 }
 .carousel-container img {
   width: 100%;
 }
 @media (max-width: 865px) {
   .carousel-container {
-    border: 15px solid #444444;
+    border-width: 15px;
   }
 }
 
-#syncfab-page {
+.carousel-navigator {
   text-align: center;
-  font-weight: 400;
-  font-size: 18px;
+  margin: 16px 0;
+}
+.carousel-navigator--item {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #444444;
+  transition: 0.2s;
+}
+.carousel-navigator--item:hover {
+  cursor: pointer;
+  border: 1px solid #747474;
+  background-color: white;
 }
 
 .card-container {
   width: 75%;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 50px;
+  margin: 0 auto 50px;
   color: white;
   display: flex;
   justify-content: center;
@@ -332,10 +292,8 @@ embed {
 }
 .card-container .card {
   box-sizing: border-box;
-  height: 275px;
-  min-height: 275px;
-  max-height: 275px;
   width: 275px;
+  height: 275px;
   flex: 0 0 275px;
   position: relative;
   overflow: hidden;
@@ -372,16 +330,9 @@ embed {
 }
 
 .casestudy-list {
-  width: 70%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-@media (max-width: 865px) {
-  .casestudy-list {
-    width: 85%;
-  }
+  gap: 16px;
 }
 
 .casestudy {
@@ -390,27 +341,33 @@ embed {
   gap: 50px;
   padding: 30px;
   box-sizing: border-box;
+  border: 1px solid #ddd;
   border-radius: 8px;
   transition: box-shadow 0.3s ease;
 }
 .casestudy:hover {
   box-shadow: 3px 3px 20px #aaaaaa;
 }
+.casestudy.reveal-on-scroll {
+  opacity: 0;
+}
 .casestudy--reverse {
   flex-direction: row-reverse;
 }
 .casestudy__img {
   flex: 0 0 320px;
-  height: 210px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 6px;
 }
 .casestudy__img img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  width: auto;
+  max-width: 100%;
+  max-height: 220px;
+  height: auto;
+  border-radius: 6px;
 }
 .casestudy__text {
   flex: 1;
@@ -419,7 +376,7 @@ embed {
 .casestudy__title {
   font-weight: 400;
   font-size: 30px;
-  margin: 0 0 10px 0;
+  margin: 0 0 16px;
 }
 .casestudy__desc {
   margin: 0;
@@ -441,169 +398,8 @@ embed {
   }
 }
 
-.company {
-  width: 70%;
-  margin: 0 auto;
-  margin-bottom: 30px;
-}
-.company__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.company__title .company_img {
-  width: 40px; /* Sets the small icon width */
-  height: 40px; /* Sets the small icon height */
-  flex-shrink: 0; /* Prevents the icon from getting squished by the text */
-  display: flex; /* Centers the <img> inside the wrapper div */
-  align-items: center;
-}
-.company__title .company_img img {
-  width: 100%; /* Forces the actual image to shrink to the 20px wrapper */
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.company__title .company__name {
-  font-weight: 500;
-  font-size: 20px;
-  margin: 0; /* Removes bottom margin so Flexbox centers it cleanly with the icon */
-  line-height: 1.2;
-}
-.company__list {
-  font-weight: 300px;
-  padding-left: 2.7em;
-}
-.company__list .company__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.company__list .company__item .company__time {
-  color: #aaaaaa;
-  width: 180px;
-  flex-shrink: 0;
-}
-.company__list .company__item .company__itemimg {
-  width: 25px; /* Sets the small icon width */
-  height: 25px; /* Sets the small icon height */
-  flex-shrink: 0; /* Prevents the icon from getting squished by the text */
-  display: flex; /* Centers the <img> inside the wrapper div */
-  align-items: center;
-}
-.company__list .company__item .company__itemimg img {
-  width: 100%; /* Forces the actual image to shrink to the 20px wrapper */
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.company__list .company__item .company__itemtitle {
-  margin: 0; /* Removes bottom margin so Flexbox centers it cleanly with the icon */
-  line-height: 1.2;
-}
-.company__text {
-  width: 60%;
-  display: inline-block;
-  margin: 30px;
-}
-@media (max-width: 865px) {
-  .company__text {
-    /* Portrait styles */
-    width: 60%;
-    margin: 0 auto;
-    margin-top: 30px;
-    margin-bottom: 30px;
-    display: block;
-  }
-}
-@media (max-width: 865px) {
-  .company {
-    /* Portrait styles */
-    height: auto;
-  }
-}
-
-.pastimes-card {
-  width: 70%;
-  margin: 0 auto;
-  margin-bottom: 30px;
-  padding-bottom: 10px;
-  transition: 0.4s;
-}
-.pastimes-card:hover {
-  box-shadow: 3px 3px 20px #aaaaaa;
-}
-.pastimes-card .pastimes__img {
-  width: 20%;
-  display: inline-block;
-  margin: 30px;
-}
-.pastimes-card .pastimes__img img {
-  width: 100%;
-}
-@media (max-width: 865px) {
-  .pastimes-card .pastimes__img {
-    /* Portrait styles */
-    width: 60%;
-    margin: 0 auto;
-    padding-top: 30px;
-    display: block;
-  }
-}
-.pastimes-card .pastimes__text {
-  width: 60%;
-  display: inline-block;
-  margin: 30px;
-}
-.pastimes-card .pastimes__text .pastimes__title {
-  font-weight: 400;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-@media (max-width: 865px) {
-  .pastimes-card .pastimes__text {
-    /* Portrait styles */
-    width: 60%;
-    margin: 0 auto;
-    margin-top: 30px;
-    margin-bottom: 30px;
-    display: block;
-  }
-}
-@media (max-width: 865px) {
-  .pastimes-card {
-    /* Portrait styles */
-    height: auto;
-  }
-}
-
-.button {
-  text-align: center;
-  border-radius: 35px;
-  border: 1px solid white;
-  color: white;
-  background: #6da67a;
-  margin: 0 auto;
-  margin-bottom: 30px;
-  padding: 15px;
-  width: 200px;
-  height: 20px;
-}
-.button:hover {
-  cursor: pointer;
-  border: 1px solid #6da67a;
-  color: #6da67a;
-  background: white;
-}
-
 .introduction {
-  margin: 0 auto;
   position: relative;
-  gap: 60px;
-  width: 70%;
-  margin-left: auto;
-  margin-right: auto;
   padding: 10px;
 }
 .introduction .me--container {
@@ -636,82 +432,188 @@ embed {
 .introduction .me--header .description {
   font-family: "Mada", sans-serif;
   font-size: 20px;
-  font-weight: 400;
   margin-bottom: 30px;
 }
 .introduction .me--header .description img {
   margin: 0 0.3em;
   height: 1.2em;
-  flex-shrink: 0; /* Stops Flexbox from crushing the image */
-  object-fit: contain;
   vertical-align: -0.25em;
 }
 
-#email {
-  margin-right: 10px;
-  font-size: 15px;
+.company {
+  margin-bottom: 30px;
 }
-#email:hover {
+.company__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.company__title .company_img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.company__title .company_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.company__title .company__name {
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.2;
+}
+.company__list {
+  font-weight: 300;
+  padding-left: 2.7em;
+}
+.company__list .company__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.company__list .company__item .company__time {
+  color: #aaaaaa;
+  width: 180px;
+  flex-shrink: 0;
+}
+.company__list .company__item .company__itemimg {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.company__list .company__item .company__itemimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.company__list .company__item .company__itemtitle {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pastimes-card {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  padding: 30px;
+  box-sizing: border-box;
+  transition: 0.4s;
+}
+.pastimes-card:hover {
+  box-shadow: 3px 3px 20px #aaaaaa;
+}
+.pastimes-card .pastimes__img {
+  flex: 0 0 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pastimes-card .pastimes__img img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+.pastimes-card .pastimes__text {
+  flex: 1;
+  min-width: 0;
+}
+.pastimes-card .pastimes__text .pastimes__title {
+  font-weight: 400;
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+.pastimes-card .pastimes__text .pastimes__desc,
+.pastimes-card .pastimes__text p:last-child {
+  margin: 0;
+  line-height: 1.5;
+}
+.pastimes-card .pastimes__text p + p {
+  margin-top: 16px;
+}
+@media (max-width: 865px) {
+  .pastimes-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pastimes-card .pastimes__img {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+}
+
+.button {
+  display: block;
+  text-align: center;
+  border-radius: 35px;
+  border: 1px solid white;
+  color: white;
+  background: #6da67a;
+  margin: 0 auto 30px;
+  padding: 15px;
+  width: 200px;
+}
+.button:hover {
   cursor: pointer;
+  border-color: #6da67a;
+  color: #6da67a;
+  background: white;
 }
 
 .nav {
   height: 30px;
   width: 100%;
-  padding: 15px 0px;
+  padding: 15px 0;
   position: fixed;
   top: 0;
   left: 0;
   transition: 0.6s;
-  font-weight: 400;
   z-index: 100;
 }
-.nav .nav__container {
+.nav.active {
+  background: white;
+  box-shadow: 0 3px 10px #747474;
+}
+.nav__container {
   width: 80%;
   margin: 0 auto;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
 }
-.nav .nav__container .logo img {
+.nav__container .logo img {
   height: 30px;
   transition: 0.4s;
 }
-.nav .nav__container .logo:hover img {
-  -webkit-transform: rotate(450deg);
-  -moz-transform: rotate(450deg);
-  -o-transform: rotate(450deg);
+.nav__container .logo:hover img {
   transform: rotate(450deg);
 }
-.nav .nav__container .nav__items {
+.nav__container .nav__items {
   display: flex;
 }
-.nav .nav__container .nav__items .nav__item {
+.nav__container .nav__items .nav__item {
   font-size: 13px;
   margin-left: 30px;
 }
-.nav .nav__container .nav__items .nav__item a:hover {
+.nav__container .nav__items .nav__item a:hover, .nav__container .nav__items .nav__item .current {
   color: #6da67a;
 }
-
-.current {
+.nav__container .nav__items .nav__item .current {
   font-weight: 700;
-  color: #6da67a;
-}
-
-.active {
-  color: inherit;
-  background: white;
-  box-shadow: 0px 3px 10px #747474;
 }
 
 .footer {
-  display: -webkit-flex;
   display: flex;
-  -webkit-flex-direction: row;
-  flex-direction: row;
-  -webkit-justify-content: flex-end;
   justify-content: flex-end;
   align-items: center;
   margin-top: 30px;
@@ -733,6 +635,14 @@ embed {
   color: #444444;
 }
 
+#email {
+  margin-right: 16px;
+  font-size: 15px;
+}
+#email:hover {
+  cursor: pointer;
+}
+
 .popupbar {
   width: 100%;
   height: 30px;
@@ -745,27 +655,15 @@ embed {
   opacity: 0.7;
   border-radius: 5px;
   width: 50px;
-  text-align: center;
   margin: 0 auto;
-  padding: 10px;
+  padding: 16px;
   z-index: 1;
 }
-.popupbar .popup .show {
+.popupbar .popup.show {
   visibility: visible;
-  -webkit-animation: fadeIn 1s;
   animation: fadeIn 1s;
 }
-.popupbar .popup {
-  /* Add animation (fade in the popup) */
-}
-@-webkit-keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -774,11 +672,7 @@ embed {
     opacity: 1;
   }
 }
-
-Staticrypt .staticrypt-html {
-  height: 100%;
-}
-
+.staticrypt-html,
 .staticrypt-body {
   height: 100%;
   margin: 0;
@@ -811,8 +705,7 @@ Staticrypt .staticrypt-html {
 
 .staticrypt-instructions {
   font-weight: 400;
-  margin-top: -1em;
-  margin-bottom: 1em;
+  margin: -1em 0 1em;
 }
 
 .staticrypt-form {
@@ -829,16 +722,10 @@ Staticrypt .staticrypt-html {
   background: inherit;
   border: 0;
   box-sizing: border-box;
-  font-size: 14px;
+  font-size: 16px;
   outline: 0;
   padding: 15px 30px 15px 15px;
   width: 100%;
-}
-@media screen and (-webkit-min-device-pixel-ratio: 0) {
-  .staticrypt-form input[type=password],
-  .staticrypt-form input[type=text] {
-    font-size: 16px;
-  }
 }
 .staticrypt-form .staticrypt-decrypt-button {
   text-transform: uppercase;
@@ -853,16 +740,13 @@ Staticrypt .staticrypt-html {
   cursor: pointer;
 }
 .staticrypt-form .staticrypt-decrypt-button:hover, .staticrypt-form .staticrypt-decrypt-button:active, .staticrypt-form .staticrypt-decrypt-button:focus {
-  background: #6da67a;
   filter: brightness(92%);
 }
 
 .staticrypt-password-container {
   position: relative;
-  outline: 0;
   background: #f2f2f2;
   width: 100%;
-  border: 0;
   margin: 0 0 15px;
   box-sizing: border-box;
 }
@@ -906,7 +790,6 @@ label.staticrypt-remember input[type=checkbox] {
   display: inline-block;
   width: 2rem;
   height: 2rem;
-  vertical-align: text-bottom;
   border: 0.25em solid gray;
   border-right-color: transparent;
   border-radius: 50%;

@@ -2,12 +2,22 @@
     <div class="max__container">
         <div class="nav__container">
             <div class="logo">
-                    <a href="index.html">
-                        <img src="assets/img/sarah-logo.png"/>
-                    </a>
-                </div>
+                <a href="index.html">
+                    <img src="assets/img/sarah-logo.png"/>
+                </a>
+            </div>
+            
+            <div class="nav__items">
+                <div class="nav__item portfolio"><a href="/portfolio.html">PORTFOLIO</a></div>
+            </div>
         </div>
     </div>
 </div>
+
+<script>
+    if (document.URL.indexOf("portfolio") > -1) { $(".portfolio").addClass("current"); }
+    // if (document.URL.indexOf("pastimes") > -1) { $(".pastimes").addClass("current"); }
+    // if (document.URL.indexOf("profile") > -1) { $(".profile").addClass("current"); }
+</script>
 
 
